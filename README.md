@@ -13,6 +13,7 @@ A full-stack agentic RAG (Retrieval-Augmented Generation) application that allow
 ## 🏗️ Architecture
 
 ### Backend (Node.js/Express)
+
 - **Server**: Express.js API server with CORS and file upload support
 - **Agent**: LangChain ReAct agent with OpenAI GPT-4o
 - **Vector Database**: Pinecone for document storage and similarity search
@@ -20,6 +21,7 @@ A full-stack agentic RAG (Retrieval-Augmented Generation) application that allow
 - **Observability**: LangSmith for tracing and monitoring
 
 ### Frontend (React/Vite)
+
 - **UI Framework**: React with Vite for fast development
 - **Styling**: ChatGPT-inspired dark theme interface
 - **File Upload**: Drag-and-drop PDF upload with progress feedback
@@ -36,30 +38,34 @@ A full-stack agentic RAG (Retrieval-Augmented Generation) application that allow
 ## 🛠️ Setup
 
 1. **Clone the repository**
+
    ```bash
    git clone <repository-url>
-   cd agentic-personal-assistant
+   cd assistant
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm run install:all
    ```
 
 3. **Environment Configuration**
+
    ```bash
    cp .env.example .env
    ```
 
    Edit `.env` with your API keys:
+
    ```env
    # LLM
    OPENAI_API_KEY=your_openai_api_key
-   
+
    # Vector DB (Pinecone)
    PINECONE_API_KEY=your_pinecone_api_key
    PINECONE_INDEX=your_pinecone_index_name
-   
+
    # LangSmith tracing
    LANGSMITH_TRACING=true
    LANGSMITH_ENDPOINT=https://api.smith.langchain.com
@@ -70,24 +76,27 @@ A full-stack agentic RAG (Retrieval-Augmented Generation) application that allow
 ## 🚀 Running the Application
 
 ### Development Mode
+
 ```bash
 npm run dev
 ```
+
 This starts both the server (port 3001) and client (port 5173) concurrently.
 
 ### Individual Services
+
 ```bash
 # Server only
 npm run dev:server
 
-# Client only  
+# Client only
 npm run dev:client
 ```
 
 ## 📁 Project Structure
 
 ```
-agentic-personal-assistant/
+assistant/
 ├── server/                 # Backend API server
 │   ├── index.js           # Express server and API routes
 │   ├── agent.js           # Agent logic and memory management
@@ -108,6 +117,7 @@ agentic-personal-assistant/
 ## 🔄 How It Works
 
 ### Document Ingestion
+
 1. User uploads PDF via frontend
 2. Server receives file and extracts text using PDFLoader
 3. Text is split into chunks (1000 chars with 200 overlap)
@@ -115,6 +125,7 @@ agentic-personal-assistant/
 5. Embeddings are stored in Pinecone vector database
 
 ### Chat Flow
+
 1. User sends a message
 2. Agent receives message with conversation history
 3. Agent decides whether to search the knowledge base
@@ -125,21 +136,25 @@ agentic-personal-assistant/
 ## 🔧 Key Components
 
 ### Agent (`server/agent.js`)
+
 - ReAct agent using LangChain's `createAgent`
 - MemorySaver for conversation persistence
 - Tool calling for knowledge base search
 
 ### Search Tool (`server/tools.js`)
+
 - Pinecone vector store integration
 - Similarity search with top-k results
 - Lazy initialization for environment variables
 
 ### Ingestion Pipeline (`server/ingest.js`)
+
 - PDF text extraction and chunking
 - Batch processing (96 chunks per API call)
 - Pinecone upsert operations
 
 ### Frontend (`client/src/App.jsx`)
+
 - React state management for chat and upload
 - File upload with progress feedback
 - Real-time chat interface with auto-scroll
